@@ -1,33 +1,36 @@
-import { Flex, Image, Layout, Menu } from 'antd';
+import { Layout, Menu } from 'antd';
 import { Outlet, useNavigate } from 'react-router';
+import Logo from '../../components/Logo';
 import { items } from '../../menu';
 
 import './index.less';
-
-const Logo = () => {
-  return <Flex style={{ height: 64 }}>D2TK</Flex>;
-};
+import { useState } from 'react';
 
 const Page = () => {
+  const [collapsed, setCollapsed] = useState(false);
   const navigate = useNavigate();
 
   return (
     <Layout className="root-layout">
-      <Layout.Sider collapsible={true}>
-        <Logo />
+      <Layout.Sider
+        className="root-sider"
+        collapsible={false}
+        collapsed={collapsed}
+        onCollapse={(value) => setCollapsed(value)}
+      >
+        <Logo collapsed={collapsed} />
         <Menu
           items={items}
           theme="dark"
           mode="inline"
           onClick={(info) => {
-            console.info("点击菜单项", info);
+            console.info('点击菜单项', info);
             navigate(info.key);
           }}
         />
       </Layout.Sider>
       <Layout>
-        <Layout.Header></Layout.Header>
-        <Layout.Content>
+        <Layout.Content className="root-content">
           <Outlet />
         </Layout.Content>
       </Layout>

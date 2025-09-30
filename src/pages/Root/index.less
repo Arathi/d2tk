@@ -4,4 +4,46 @@ body {
 }
 
 .root-layout {
+  .root-sider {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .root-header {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .root-content {
+    height: 100vh;
+    padding: 8px;
+    background-color: #121212;
+    color: #ffffff;
+    overflow-y: auto;
+  }
+}
+
+.menu-item {
+  font-weight: bold;
+}
+
+.quality {
+  &.base {
+    color: #ffffff;
+  }
+  &.magic {
+    color: #8080f3;
+  }
+  &.rare {
+    color: #eeee75;
+  }
+  &.set {
+    color: #00ff00;
+  }
+  &.unique {
+    color: #cbb87f;
+  }
+  &.crafted {
+    color: #EE7A03;
+  }
 }
